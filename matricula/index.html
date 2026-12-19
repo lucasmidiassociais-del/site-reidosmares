@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrícula | Escola Náutica Rei dos Mares</title>
+<meta name="description" content="Faça a sua matrícula na Escola Náutica Rei dos Mares: Arrais Amador, Motonauta, Arrais Amador + Motonauta ou Mestre Amador, em Guaratuba-PR. A escola entra em contato.">
+<link rel="canonical" href="https://reidosmares.com.br/matricula/">
+<meta property="og:title" content="Matrícula · Escola Náutica Rei dos Mares">
+<meta property="og:description" content="Escolha o seu curso e a escola entra em contato.">
+<meta property="og:image" content="https://reidosmares.com.br/assets/img/logo-720.png">
+<meta name="theme-color" content="#06123a">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/global.css">
+<style>
+  .mat-topo{background:linear-gradient(160deg,#06123a,#0b2a6b);color:#fff;padding:54px 0 90px}
+  .mat-topo h1{margin:10px 0 8px;font-size:clamp(1.7rem,4vw,2.4rem);color:#fff}
+  .mat-topo p{color:#c3d3ee;max-width:620px;margin:0}
+  .mat-caixa{max-width:760px;margin:-60px auto 70px;background:#fff;border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:28px}
+  .mat-caixa h2{font-size:1.15rem;margin:0 0 4px}
+  .mat-caixa .mini{color:#64748b;font-size:.88rem;margin:0 0 16px}
+  .cursos-op{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 26px}
+  @media(min-width:640px){.cursos-op{grid-template-columns:1fr 1fr}}
+  .op{position:relative;display:block;border:2px solid var(--borda);border-radius:14px;padding:16px 16px 16px 50px;cursor:pointer;transition:border-color .15s,background .15s}
+  .op input{position:absolute;left:18px;top:19px;width:18px;height:18px;accent-color:var(--royal,#1f56d6)}
+  .op b{display:block;color:var(--mar-profundo,#06123a);font-size:1rem}
+  .op span{display:block;color:#64748b;font-size:.85rem;margin-top:3px}
+  .op:has(input:checked){border-color:#1f56d6;background:#f2f7ff}
+  .op .selo{position:absolute;right:12px;top:-10px;background:#1f56d6;color:#fff;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.03em}
+  .linha{display:grid;grid-template-columns:1fr;gap:0 16px}
+  @media(min-width:640px){.linha{grid-template-columns:1fr 1fr}.linha.l3{grid-template-columns:2fr 1fr}}
+  .campo input,.campo select,.campo textarea{font:inherit;padding:11px 12px;border:1px solid var(--borda);border-radius:10px;width:100%;background:#fff}
+  .campo label{font-weight:600;font-size:.9rem}
+  .campo label i{font-style:normal;color:#94a3b8;font-weight:500}
+  .aceite{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:#475569;margin:6px 0 18px}
+  .aceite input{margin-top:3px;width:17px;height:17px;flex:none}
+  .isca{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+  .enviado{text-align:center;padding:10px 4px}
+  .enviado .ic{width:64px;height:64px;border-radius:50%;background:var(--certo-fundo,#e6f6ec);color:#1c6b40;display:grid;place-items:center;margin:0 auto 14px;font-size:2rem}
+</style>
+</head>
+<body>
+<div id="topo"></div>
+
+<section class="mat-topo">
+  <div class="container">
+    <span class="rotulo" style="color:#8fc3ff">Matrícula</span>
+    <h1>Faça a sua matrícula</h1>
+    <p>Escolha o curso e preencha os seus dados. A escola entra em contato pelo WhatsApp para combinar a turma, a data e os próximos passos.</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="mat-caixa" id="caixa">
+    <form id="form" novalidate>
+      <h2>1. Qual curso você quer fazer?</h2>
+      <div class="cursos-op">
+        <label class="op"><input type="radio" name="curso" value="arrais" required><b>Arrais Amador</b><span>Lanchas, veleiros e embarcações de esporte e recreio em navegação interior.</span></label>
+        <label class="op"><input type="radio" name="curso" value="motonauta"><b>Motonauta</b><span>Moto aquática (jet ski).</span></label>
+        <label class="op"><span class="selo">AS DUAS JUNTAS</span><input type="radio" name="curso" value="arrais_motonauta"><b>Arrais Amador + Motonauta</b><span>Embarcações e moto aquática numa matrícula só.</span></label>
+        <label class="op"><input type="radio" name="curso" value="mestre"><b>Mestre Amador</b><span>Navegação costeira, para quem já é Arrais Amador.</span></label>
+      </div>
+
+      <h2>2. Seus dados</h2>
+      <p class="mini">Os campos com * são obrigatórios.</p>
+      <div class="campo"><label for="nome">Nome completo *</label><input id="nome" required maxlength="120" autocomplete="name"></div>
+      <div class="linha">
+        <div class="campo"><label for="celular">WhatsApp *</label><input id="celular" required inputmode="tel" maxlength="20" placeholder="(41) 99999-9999" autocomplete="tel"></div>
+        <div class="campo"><label for="email">E-mail <i>(opcional)</i></label><input id="email" type="email" maxlength="120" autocomplete="email"></div>
+      </div>
+      <div class="linha">
+        <div class="campo"><label for="cpf">CPF <i>(opcional)</i></label><input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div>
+        <div class="campo"><label for="nascimento">Data de nascimento <i>(opcional)</i></label><input id="nascimento" type="date"></div>
+      </div>
+      <div class="linha l3">
+        <div class="campo"><label for="cidade">Cidade <i>(opcional)</i></label><input id="cidade" maxlength="80" autocomplete="address-level2"></div>
+        <div class="campo"><label for="uf">Estado <i>(opcional)</i></label><input id="uf" maxlength="2" placeholder="PR" autocomplete="address-level1"></div>
+      </div>
+      <div class="campo"><label for="periodo">Melhor período para as aulas <i>(opcional)</i></label>
+        <select id="periodo"><option value="">Tanto faz</option><option>Durante a semana</option><option>Fim de semana</option><option>Feriados e férias</option></select></div>
+      <div class="campo"><label for="obs">Alguma dúvida ou observação? <i>(opcional)</i></label><textarea id="obs" rows="3" maxlength="600"></textarea></div>
+      <div class="isca" aria-hidden="true"><label>Não preencha<input id="site" tabindex="-1" autocomplete="off"></label></div>
+      <label class="aceite"><input type="checkbox" id="aceite" required><span>Autorizo a Escola Náutica Rei dos Mares a usar estes dados para entrar em contato sobre a matrícula.</span></label>
+      <div id="msg"></div>
+      <button class="btn btn-ouro" type="submit" id="enviar" style="width:100%">Enviar matrícula</button>
+      <p class="mini" style="text-align:center;margin:14px 0 0">Prefere falar direto? <a data-zap="Olá! Quero me matricular na Escola Náutica Rei dos Mares." target="_blank" rel="noopener">Chame no WhatsApp</a>.</p>
+    </form>
+  </div>
+</main>
+
+<div id="rodape"></div>
+<script type="module">
+  import { montarTopo, montarRodape, linkZap } from '/assets/js/escola.js';
+  import { configurado, db, doc, collection, setDoc, serverTimestamp } from '/assets/js/firebase.js';
+  montarTopo('matricula'); montarRodape();
+  document.querySelectorAll('[data-zap]').forEach(a => a.href = linkZap(a.dataset.zap));
+
+  const CURSOS = { arrais: 'Arrais Amador', motonauta: 'Motonauta', arrais_motonauta: 'Arrais Amador + Motonauta', mestre: 'Mestre Amador' };
+  const $ = s => document.querySelector(s);
+  // curso já escolhido pelo botão da página inicial (?curso=...)
+  const pre = new URLSearchParams(location.search).get('curso');
+  if (CURSOS[pre]) document.querySelector(`input[name=curso][value="${pre}"]`).checked = true;
+
+  // máscaras simples
+  const so = v => v.replace(/\D/g, '');
+  $('#celular').addEventListener('input', e => { const d = so(e.target.value).slice(0, 11);
+    e.target.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; });
+  $('#cpf').addEventListener('input', e => { const d = so(e.target.value).slice(0, 11);
+    e.target.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2'); });
+  $('#uf').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^a-z]/gi, '').toUpperCase(); });
+
+  const aviso = (t, tipo = 'erro') => { $('#msg').innerHTML = t ? `<div class="aviso ${tipo}">${t}</div>` : ''; };
+
+  $('#form').addEventListener('submit', async ev => {
+    ev.preventDefault(); aviso('');
+    const curso = document.querySelector('input[name=curso]:checked')?.value;
+    const nome = $('#nome').value.trim().replace(/\s+/g, ' ');
+    const celular = $('#celular').value.trim();
+    if (!curso) return aviso('Escolha qual curso você quer fazer.');
+    if (nome.length < 3) return aviso('Escreva o seu nome completo.');
+    if (so(celular).length < 10) return aviso('Escreva o seu WhatsApp com DDD.');
+    const email = $('#email').value.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso('Confira o e-mail.');
+    if (!$('#aceite').checked) return aviso('Marque a autorização para a escola entrar em contato.');
+    if ($('#site').value) return; // robô
+
+    const dados = {
+      curso, cursoNome: CURSOS[curso], nome, celular, email,
+      cpf: $('#cpf').value.trim(), nascimento: $('#nascimento').value, cidade: $('#cidade').value.trim(), uf: $('#uf').value.trim(),
+      periodo: $('#periodo').value, obs: $('#obs').value.trim(), status: 'nova', origem: 'site', criadoEm: serverTimestamp(),
+    };
+    const btn = $('#enviar'); btn.disabled = true; btn.textContent = 'Enviando…';
+    let salvo = false;
+    if (configurado) {
+      try { await setDoc(doc(collection(db, 'matriculas')), dados); salvo = true; } catch (e) { console.warn(e); }
+    }
+    const texto = `Olá! Acabei de fazer a matrícula pelo site.\n\nCurso: ${dados.cursoNome}\nNome: ${nome}\nWhatsApp: ${celular}` +
+      (email ? `\nE-mail: ${email}` : '') + (dados.cidade ? `\nCidade: ${dados.cidade}${dados.uf ? ' - ' + dados.uf : ''}` : '') + (dados.periodo ? `\nPeríodo: ${dados.periodo}` : '') + (dados.obs ? `\nObservação: ${dados.obs}` : '');
+    if (!salvo) {
+      btn.disabled = false; btn.textContent = 'Enviar matrícula';
+      return aviso(`Não conseguimos registrar agora. <a href="${linkZap(texto)}" target="_blank" rel="noopener"><b>Envie pelo WhatsApp</b></a> que a escola recebe na hora.`);
+    }
+    $('#caixa').innerHTML = `<div class="enviado"><div class="ic">✓</div>
+      <h2>Matrícula recebida!</h2>
+      <p style="color:#475569;max-width:480px;margin:8px auto 20px">Obrigado, ${nome.split(' ')[0]}. Recebemos o seu pedido de <b>${dados.cursoNome}</b>. A escola vai entrar em contato pelo WhatsApp ${celular} para combinar a turma e os próximos passos.</p>
+      <a class="btn btn-zap" href="${linkZap(texto)}" target="_blank" rel="noopener">Avisar a escola no WhatsApp</a>
+      <p style="margin-top:16px"><a href="/">Voltar para o início</a></p></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

@@ -44,6 +44,23 @@ service cloud.firestore {
     }
 
 
+    // Matrículas enviadas pelo site: qualquer pessoa cria (com os campos e tamanhos certos);
+    // só administradores leem, mudam o andamento e apagam
+    match /matriculas/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['curso', 'cursoNome', 'nome', 'celular', 'email', 'cpf', 'nascimento', 'cidade', 'uf', 'periodo', 'obs', 'status', 'origem', 'criadoEm'])
+        && request.resource.data.keys().hasAll(['curso', 'nome', 'celular', 'status', 'criadoEm'])
+        && request.resource.data.curso in ['arrais', 'motonauta', 'arrais_motonauta', 'mestre']
+        && request.resource.data.nome is string && request.resource.data.nome.size() >= 3 && request.resource.data.nome.size() <= 120
+        && request.resource.data.celular is string && request.resource.data.celular.size() >= 10 && request.resource.data.celular.size() <= 20
+        && request.resource.data.get('email', '').size() <= 120 && request.resource.data.get('cpf', '').size() <= 14
+        && request.resource.data.get('nascimento', '').size() <= 10 && request.resource.data.get('cidade', '').size() <= 80
+        && request.resource.data.get('uf', '').size() <= 2 && request.resource.data.get('periodo', '').size() <= 40
+        && request.resource.data.get('obs', '').size() <= 600 && request.resource.data.get('cursoNome', '').size() <= 40
+        && request.resource.data.get('origem', '').size() <= 20
+        && request.resource.data.status == 'nova' && request.resource.data.criadoEm == request.time;
+      allow read, update, delete: if admin();
+    }
+
     // Leme · Documentos Náuticos: clientes, dados da escola e avisos - só administradores
     match /leme_clientes/{id} { allow read, write: if admin(); }
     match /leme/{id} { allow read, write: if admin(); }

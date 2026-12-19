@@ -46,6 +46,7 @@ import { calcularVencimentos, htmlVencimentos, CSS_VENCIMENTOS } from '/admin/do
 const app = document.getElementById('app');
 if (!configurado) { app.innerHTML = '<div class="container"><div class="caixa-login"><h2>Painel da escola</h2><p>O Firebase ainda não foi configurado.</p></div></div>'; throw new Error('sem firebase'); }
 
+let matriculas = [], filtroMat = 'abertas';
 let eu = null, usuarios = [], resultados = [], catalogo = { categorias: [], itens: [] }, cfg = {}, admins = [], clientesDoc = [], clientesRaw = [], avisosVenc = {};
 { const st = document.createElement('style'); st.textContent = CSS_VENCIMENTOS; document.head.appendChild(st); }
 let aba = 'geral', buscaAlunos = '', buscaRes = '';
@@ -161,6 +162,10 @@ async function carregarTudo() {
   const painel = new Set(admins.map(a => a.uid));
   usuarios = usuarios.filter(u => !painel.has(u.uid) && !String(u.email || '').endsWith('@reidosmares.com.br'));
   try {
+    const ms = await getDocs(collection(db, 'matriculas'));
+    matriculas = ms.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.criadoEm?.seconds || 0) - (a.criadoEm?.seconds || 0));
+  } catch { matriculas = []; }
+  try {
     const cs = await getDocs(collection(db, 'leme_clientes'));
     clientesRaw = cs.docs.map(d => ({ ...d.data(), id: d.id }));
     try { const av = await getDoc(doc(db, 'leme', 'avisos')); avisosVenc = av.exists() ? Object.fromEntries(Object.entries(av.data()).filter(([k, v]) => k !== 'atualizadoEm' && v)) : {}; } catch { avisosVenc = {}; }
@@ -171,7 +176,8 @@ async function carregarTudo() {
 const linkDoc = u => { const c = clientesDoc.find(x => x.siteUid === u.uid); return c ? `/admin/documentos/#cliente=${encodeURIComponent(c.id)}` : `/admin/documentos/#aluno=${encodeURIComponent(u.uid)}`; };
 
 function casca() {
-  const abas = [['geral', 'Visão geral'], ['alunos', 'Alunos'], ['resultados', 'Resultados'], ['banco', 'Banco de questões'], ['config', 'Oferta Premium'], ['admins', 'Administradores']];
+  const nNovas = matriculas.filter(m => m.status === 'nova').length;
+  const abas = [['geral', 'Visão geral'], ['matriculas', `Matrículas${nNovas ? ` <span style="background:#e11d48;color:#fff;border-radius:99px;padding:0 7px;font-size:.75rem;margin-left:4px">${nNovas}</span>` : ''}`], ['alunos', 'Alunos'], ['resultados', 'Resultados'], ['banco', 'Banco de questões'], ['config', 'Oferta Premium'], ['admins', 'Administradores']];
   app.innerHTML = `
   <div class="adm-topo"><div class="container">
     <a class="marca" href="/" target="_blank"><img src="/assets/img/logo-140.png" alt=""><span>Rei dos Mares<small>Painel da escola</small></span></a>
@@ -184,7 +190,7 @@ function casca() {
   document.getElementById('sair').onclick = () => signOut(auth);
   document.getElementById('senha').onclick = modalSenha;
   document.getElementById('atualizar').onclick = async () => { await carregarTudo(); casca(); toast('Dados atualizados.'); };
-  ({ geral, alunos, resultados: telaResultados, banco, config, admins: telaAdmins })[aba]();
+  ({ geral, matriculas: telaMatriculas, alunos, resultados: telaResultados, banco, config, admins: telaAdmins })[aba]();
 }
 
 // ---------- visão geral ----------
@@ -231,6 +237,63 @@ function geral() {
     if (avisosVenc[k]) delete avisosVenc[k]; else avisosVenc[k] = hoje;
     geral();
     try { await setDoc(doc(db, 'leme', 'avisos'), { [k]: avisosVenc[k] || null, atualizadoEm: serverTimestamp() }, { merge: true }); } catch (e) { toast('Erro ao salvar: ' + (e.code || e.message)); }
+  });
+}
+
+
+// ---------- matrículas enviadas pelo site ----------
+const ST_MAT = { nova: ['Nova', '#e11d48'], contatada: ['Em contato', '#d97706'], matriculada: ['Matriculada', '#16a34a'], desistiu: ['Desistiu', '#64748b'] };
+const CAT_LEME = { motonauta: '0', arrais: '1', mestre: '2', arrais_motonauta: '4' };
+function telaMatriculas() {
+  const c = document.getElementById('c');
+  const filtros = [['abertas', 'Novas e em contato'], ['nova', 'Novas'], ['contatada', 'Em contato'], ['matriculada', 'Matriculadas'], ['desistiu', 'Desistiram'], ['todas', 'Todas']];
+  const lista = matriculas.filter(m => filtroMat === 'todas' ? true : filtroMat === 'abertas' ? ['nova', 'contatada'].includes(m.status) : m.status === filtroMat);
+  const nasc = v => v ? v.split('-').reverse().join('/') : '';
+  c.innerHTML = `
+    <div class="bloco"><h3>Matrículas recebidas pelo site</h3>
+      <p class="mini">Quem preenche a página <a href="/matricula/" target="_blank">reidosmares.com.br/matricula</a> aparece aqui. Entre em contato, mude o andamento e, quando fechar, cadastre a pessoa no Leme.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px">${filtros.map(([k, t]) => `<button class="btn btn-pequeno ${k === filtroMat ? 'btn-azul' : 'btn-claro'}" data-fmat="${k}" style="${k === filtroMat ? '' : 'color:var(--mar-profundo);border-color:var(--borda)'}">${t} (${k === 'todas' ? matriculas.length : k === 'abertas' ? matriculas.filter(m => ['nova', 'contatada'].includes(m.status)).length : matriculas.filter(m => m.status === k).length})</button>`).join('')}</div>
+      ${lista.length ? `<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Recebida</th><th>Pessoa</th><th>Curso</th><th>Dados</th><th>Andamento</th><th></th></tr></thead><tbody>${lista.map(m => {
+        const z = zapAluno(m.celular), msg = `Olá, ${(m.nome || '').split(' ')[0]}! Aqui é da Escola Náutica Rei dos Mares. Recebemos a sua matrícula para ${m.cursoNome || ''}. Vamos combinar a sua turma?`;
+        const lem = clientesDoc.find(x => x.id === 'm' + m.id);
+        return `<tr>
+          <td class="mini">${dataHoraBR(m.criadoEm)}</td>
+          <td><b>${esc(m.nome)}</b><br><span class="mini">${esc(m.celular)}${m.email ? ' · ' + esc(m.email) : ''}</span></td>
+          <td><b>${esc(m.cursoNome || m.curso)}</b>${m.periodo ? `<br><span class="mini">${esc(m.periodo)}</span>` : ''}</td>
+          <td class="mini">${[m.cpf && 'CPF ' + esc(m.cpf), m.nascimento && 'Nasc. ' + nasc(m.nascimento), m.cidade && esc(m.cidade + (m.uf ? ' - ' + m.uf : ''))].filter(Boolean).join('<br>')}${m.obs ? `<div style="margin-top:4px;color:#334155">“${esc(m.obs)}”</div>` : ''}</td>
+          <td><select data-stmat="${m.id}" style="border:2px solid ${ST_MAT[m.status]?.[1] || '#ccc'};border-radius:8px;padding:5px;font:inherit;font-size:.85rem">${Object.entries(ST_MAT).map(([k, [t]]) => `<option value="${k}" ${k === m.status ? 'selected' : ''}>${t}</option>`).join('')}</select></td>
+          <td style="white-space:nowrap">${z ? `<a class="btn btn-zap btn-pequeno" target="_blank" href="${z}?text=${encodeURIComponent(msg)}">WhatsApp</a> ` : ''}${lem ? `<a class="btn btn-claro btn-pequeno" style="color:var(--mar-profundo);border-color:var(--borda)" href="/admin/documentos/#cliente=${encodeURIComponent(lem.id)}">Abrir no Leme</a>` : `<button class="btn btn-ouro btn-pequeno" data-lememat="${m.id}">Cadastrar no Leme</button>`} <button class="btn btn-pequeno" data-delmat="${m.id}" title="Apagar" style="background:#fee2e2;color:#9b1c1c">✕</button></td></tr>`;
+      }).join('')}</tbody></table></div>` : '<p class="mini">Nenhuma matrícula nesta lista.</p>'}
+    </div>`;
+  c.querySelectorAll('[data-fmat]').forEach(b => b.onclick = () => { filtroMat = b.dataset.fmat; telaMatriculas(); });
+  c.querySelectorAll('[data-stmat]').forEach(sel => sel.onchange = async () => {
+    const m = matriculas.find(x => x.id === sel.dataset.stmat); const antes = m.status; m.status = sel.value;
+    try { await updateDoc(doc(db, 'matriculas', m.id), { status: m.status, atualizadoEm: serverTimestamp() }); toast('Andamento salvo.'); casca(); }
+    catch (e) { m.status = antes; toast('Erro ao salvar: ' + (e.code || e.message)); telaMatriculas(); }
+  });
+  c.querySelectorAll('[data-delmat]').forEach(b => b.onclick = async () => {
+    const m = matriculas.find(x => x.id === b.dataset.delmat);
+    if (!confirm(`Apagar a matrícula de ${m.nome}? Isso não pode ser desfeito.`)) return;
+    try { await deleteDoc(doc(db, 'matriculas', m.id)); matriculas = matriculas.filter(x => x !== m); toast('Matrícula apagada.'); casca(); }
+    catch (e) { toast('Erro ao apagar: ' + (e.code || e.message)); }
+  });
+  c.querySelectorAll('[data-lememat]').forEach(b => b.onclick = async () => {
+    const m = matriculas.find(x => x.id === b.dataset.lememat); const id = 'm' + m.id; const agora = new Date().toISOString();
+    const cli = {
+      id, alunoUid: '', criadoEm: agora, atualizadoEm: agora,
+      pessoa: { nome: String(m.nome || '').toUpperCase(), cpf: m.cpf || '', rg: '', rgOrgao: '', rgEmissao: '', nascimento: m.nascimento || '', sexo: '', nacionalidade: 'BRASILEIRA', naturalidade: '', telefone: '', celular: m.celular || '', email: String(m.email || '').toLowerCase(), representante: '' },
+      endereco: { logradouro: '', numero: '', complemento: '', bairro: '', cidade: String(m.cidade || '').toUpperCase(), uf: m.uf || 'PR', cep: '' },
+      cha: { numero: '', categoria: '', emissao: '', validade: '' }, cnh: { numero: '', categoria: '', validade: '' },
+      curso: { categoria: CAT_LEME[m.curso] ?? '', servicos: [], escola: '', req5h: [], req5hRen: [], req3a: [], conduz: true, credenciamento: '', descricao: '', situacaoCha: '0' },
+      frota: [], processos: { moto: {}, barco: {} }, obs: [m.periodo && 'Período: ' + m.periodo, m.obs].filter(Boolean).join('\n'), outros: {},
+    };
+    b.disabled = true; b.textContent = 'Cadastrando…';
+    try {
+      await setDoc(doc(db, 'leme_clientes', id), cli);
+      clientesRaw.push(cli); clientesDoc.push({ id, siteUid: '', nome: cli.pessoa.nome, cpf: cli.pessoa.cpf, email: cli.pessoa.email, telefone: cli.pessoa.celular, criado: agora });
+      if (m.status !== 'matriculada') { m.status = 'matriculada'; await updateDoc(doc(db, 'matriculas', m.id), { status: 'matriculada', atualizadoEm: serverTimestamp() }); }
+      toast('Cadastrado no Leme. Complete os dados por lá.'); casca();
+    } catch (e) { b.disabled = false; b.textContent = 'Cadastrar no Leme'; toast('Erro ao cadastrar: ' + (e.code || e.message)); }
   });
 }
 

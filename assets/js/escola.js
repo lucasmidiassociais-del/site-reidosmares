@@ -28,6 +28,7 @@ export function montarTopo(ativo = '') {
     ['/', 'Início', 'inicio'],
     ['/#cursos', 'Cursos', 'cursos'],
     ['/#despachante', 'Despachante', 'despachante'],
+    ['/matricula/', 'Matrícula', 'matricula'],
   ];
   el.outerHTML = `
   <header class="topo">
@@ -61,7 +62,7 @@ export function montarRodape() {
         </div>
         <div>
           <h4>Navegue</h4>
-          <p><a href="/#cursos">Cursos</a><br><a href="/#despachante">Despachante náutico</a><br><a href="/admin/">Acesso da escola</a></p>
+          <p><a href="/#cursos">Cursos</a><br><a href="/#despachante">Despachante náutico</a><br><a href="/matricula/">Matrícula</a><br><a href="/admin/">Acesso da escola</a></p>
         </div>
         <div>
           <h4>Contato</h4>
