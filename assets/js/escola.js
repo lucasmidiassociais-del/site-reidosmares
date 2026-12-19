@@ -27,7 +27,7 @@ export function montarTopo(ativo = '') {
   const itens = [
     ['/', 'Início', 'inicio'],
     ['/#cursos', 'Cursos', 'cursos'],
-    ['/aluno/', 'Área do aluno', 'aluno'],
+    ['/#despachante', 'Despachante', 'despachante'],
   ];
   el.outerHTML = `
   <header class="topo">
@@ -57,11 +57,11 @@ export function montarRodape() {
       <div class="grade">
         <div>
           <img src="/assets/img/logo-320.png" alt="Rei dos Mares" style="width:120px;height:auto">
-          <p style="margin-top:14px">Formação de Arrais Amador e Motonauta em ${ESCOLA.cidade}. Estude online com simulados e faça a prática com a gente.</p>
+          <p style="margin-top:14px">Cursos de Arrais Amador, Motonauta e Mestre Amador e despachante náutico em ${ESCOLA.cidade}.</p>
         </div>
         <div>
           <h4>Navegue</h4>
-          <p><a href="/#cursos">Cursos</a><br><a href="/aluno/">Área do aluno</a><br><a href="/admin/">Acesso da escola</a></p>
+          <p><a href="/#cursos">Cursos</a><br><a href="/#despachante">Despachante náutico</a><br><a href="/admin/">Acesso da escola</a></p>
         </div>
         <div>
           <h4>Contato</h4>
