@@ -19,6 +19,8 @@ const T = (x, y, h, s = '') => `<div class="b" style="left:${x}pt;top:${y}pt${s 
 // linha justificada (largura fixa); diminui a letra sozinha se o conteúdo não couber
 const J = (x, y, w, h, s = '') => `<div class="b j" style="left:${x}pt;top:${y}pt;width:${w}pt${s ? ';' + s : ''}">${h}</div>`;
 // linha com largura máxima (encolhe a letra se passar)
+// texto centralizado na largura da folha
+const CENTRO = (y, h, s = '') => `<div class="b" style="left:0;top:${y}pt;width:595.3pt;text-align:center${s ? ';' + s : ''}">${h}</div>`;
 const W = (x, y, w, h, s = '') => `<div class="b" data-w="${w}" style="left:${x}pt;top:${y}pt${s ? ';' + s : ''}">${h}</div>`;
 // linha alinhada à direita terminando em x1
 const R = (x1, y, h, s = '') => `<div class="b" style="right:${(595.3 - x1).toFixed(1)}pt;top:${y}pt${s ? ';' + s : ''}">${h}</div>`;
@@ -125,9 +127,8 @@ function residencia(d, o, e) {
   const nat = [d.nat].filter(Boolean).join('');
   return [folha(
     T(441.0, 57.1, '<b>NORMAM-211/DPC</b>') +
-    T(286.5, 98.0, '<b>ANEXO 2-I </b>') +
-    T(239.2, 118.5, '<b>DECLARAÇÃO DE </b>') +
-    T(239.2, 139.0, '<b>RESIDÊNCIA</b>') +
+    CENTRO(98.0, '<b>ANEXO 2-I</b>') +
+    CENTRO(118.5, '<b>DECLARAÇÃO DE RESIDÊNCIA</b>') +
     T(85.3, 182.8, 'Sr. Capitão dos Portos/Delegado/Agente ....................................') +
     J(90.9, 241.4, 446.6, `Eu <b>${V(d.nome)}</b> CPF <b style="${TM}">${V(d.cpf)}</b> nacionalidade <b style="${TM};${fs(11)}">${V(d.nac)}</b>, naturalidade`) +
     W(90.9, 263.3, 449.5, `<b>${V(nat)}     C</b>elular <b style="${TM}">${V(d.cel)}</b>`) +
@@ -645,16 +646,12 @@ function atestado212(d, o, e) {
     T(85.3, 700.5, '<b>dois anos a partir da data de sua emissão.</b>', fs(11)) +
     J(120.7, 715.9, 418.6, '2<b> - A inscrição para o exame de Motonauta estará condicionada à apresentação deste </b>', fs(11)) +
     T(85.3, 731.4, '<b>atestado.</b>', fs(11)) +
-    T(292.5, 789.9, '<b>- 3-B-2 -</b>'), 'at');
-
-  const pag3 = folha(
-    cab +
-    T(120.7, 62.0, '3<b> - Este documento deverá ser impresso frente e verso e não poderá ser alterado ou </b>', fs(11)) +
-    T(85.3, 77.5, '<b>rediagramado, devendo seguir este original.</b>', fs(11)) +
-    T(119.0, 93.3, '4<b> - Os atestados de treinamento náutico deverão ser emitidos em até 30 dias corridos a </b>', fs(11)) +
-    T(85.3, 108.7, '<b>partir da data de realização do último treinamento náutico.</b>', fs(11)) +
-    T(292.5, 789.9, '<b>- 3-B-3 -</b>'), 'at');
-  return [pag1, pag2, pag3];
+    J(120.7, 746.8, 418.6, '3<b> - Este documento deverá ser impresso frente e verso e não poderá ser alterado ou </b>', fs(11)) +
+    T(85.3, 762.3, '<b>rediagramado, devendo seguir este original.</b>', fs(11)) +
+    J(120.7, 777.7, 418.6, '4<b> - Os atestados de treinamento náutico deverão ser emitidos em até 30 dias corridos a </b>', fs(11)) +
+    T(85.3, 793.2, '<b>partir da data de realização do último treinamento náutico.</b>', fs(11)) +
+    T(292.5, 809.0, '<b>- 3-B-2 -</b>'), 'at');
+  return [pag1, pag2];
 }
 
 
@@ -772,7 +769,7 @@ export const MODELOS = [
   { id: 'req5h', nome: 'Requerimento (Arrais, Mestre, 2ª via)', sub: 'Anexo 5-H · NORMAM-211', fn: req5H },
   { id: 'req3a', nome: 'Requerimento do motonauta', sub: 'Anexo 3-A · NORMAM-212 · 2 páginas', fn: req3A },
   { id: 'at211', nome: 'Atestado de treinamento Arrais-Amador', sub: 'Anexo 5-E · NORMAM-211 · 3 páginas', fn: atestado211 },
-  { id: 'at212', nome: 'Atestado de treinamento Motonauta', sub: 'Anexo 3-B · NORMAM-212 · 3 páginas', fn: atestado212 },
+  { id: 'at212', nome: 'Atestado de treinamento Motonauta', sub: 'Anexo 3-B · NORMAM-212 · 2 páginas (frente e verso)', fn: atestado212 },
   { id: 'req2a', nome: 'Requerimento de moto aquática (inscrição, transferência, TIE)', sub: 'Anexo 2-A · NORMAM-212 · modelo da escola', fn: daEscola('req2a', 'moto'), grupo: 'moto' },
   { id: 'bdmoto', nome: 'BDMOTO · Boletim de dados de moto aquática', sub: 'Anexo 2-B · NORMAM-212 · modelo da escola', fn: daEscola('bdmoto', 'moto'), grupo: 'moto' },
   { id: 'aut212', nome: 'Autorização de transferência de propriedade (jet ski)', sub: 'Anexo 2-M · modelo da escola', fn: daEscola('aut212', 'moto'), grupo: 'moto' },

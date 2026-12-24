@@ -158,7 +158,7 @@
 
 <script type="module">
 import { configurado, auth, db, onAuthStateChanged, doc, getDoc, setDoc, getDocs, collection, serverTimestamp } from '/assets/js/firebase.js';
-import { MODELOS, dadosCliente, opcoesIniciais, ESCOLA_PADRAO, CATEGORIAS, SERVICOS_FICHA, SITUACOES_CHA, descricaoPedido, esc } from '/admin/documentos/declaracoes/modelos.js?v=6';
+import { MODELOS, dadosCliente, opcoesIniciais, ESCOLA_PADRAO, CATEGORIAS, SERVICOS_FICHA, SITUACOES_CHA, descricaoPedido, esc } from '/admin/documentos/declaracoes/modelos.js?v=7';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); };
