@@ -453,7 +453,7 @@ function atestado211(d, o, e) {
   const t1 = tabela(c1, r1, (ri, ci) => {
     if (ri == 0) return cabTab(['Data', 'Tipo de Treinamento<br>conforme alínea (a) da<br>Seção II do anexo 5-A', 'Duração', 'Nome<br>do<br>Instrutor', 'Habilitação<br>do<br>Instrutor', 'Número da CHA<br>ou documento<br>comprobatório<br>de habilitação do<br>Instrutor'][ci]);
     const a = TEO_211[ri - 1];
-    return [{ h: `<b>${V(dt)}</b>`, s: `${TM};${fs(11)};padding:2.3pt 0 0 .3pt` }, tCel(a[0]), tNum(V(a[1]), 'padding-top:0'), i1.nome, { ...i1.hab, s: i1.hab.s + ';padding-top:0' }, { ...i1.cha, s: i1.cha.s + ';padding-top:0' }][ci];
+    return [{ h: `<b>${V(dt)}</b>`, s: `${TM};${fs(11)};padding:2.3pt 0 0 .3pt;white-space:nowrap;letter-spacing:-.2pt` }, tCel(a[0]), tNum(V(a[1]), 'padding-top:0'), i1.nome, { ...i1.hab, s: i1.hab.s + ';padding-top:0' }, { ...i1.cha, s: i1.cha.s + ';padding-top:0' }][ci];
   });
   // página 2 — continuação da tabela teórica e a prática
   const c2 = [85.1, 121.4, 286.2, 334.6, 388.5, 453.3, 538.6];
@@ -462,7 +462,7 @@ function atestado211(d, o, e) {
   const t2 = tabela(c2, r2, (ri, ci) => {
     if (ri == 8) return ci == 0 ? { h: 'DURAÇÃO DO TREINAMENTO TEÓRICO<br>(mínimo de 2h)', s: `${fs(10.5)};color:#1b1b1b;padding:.6pt 0 0 4.3pt;line-height:12.6pt;width:201pt;white-space:nowrap` } : ci == 2 ? { h: 'Assinatura do(s) Instrutor(es):', s: `${fs(10.5)};color:#1b1b1b;padding:.4pt 0 0 4.3pt;white-space:nowrap` } : null;
     const a = TEO_211[ri + 4];
-    return [{ h: `<b>${V(dt)}</b>`, s: `${TM};${fs(10)};padding:0 0 0 .3pt` }, tCel(a[0], 'padding:.7pt 2.6pt 0 4.3pt;line-height:13.1pt'), tNum(V(a[1]), `${fs(10)};padding:0`), i2.nome, { ...i2.hab, s: i2.hab.s }, { ...i2.cha, s: i2.cha.s }][ci];
+    return [{ h: `<b>${V(dt)}</b>`, s: `${TM};${fs(9.5)};padding:0 0 0 .3pt;white-space:nowrap;letter-spacing:-.2pt` }, tCel(a[0], 'padding:.7pt 2.6pt 0 4.3pt;line-height:13.1pt'), tNum(V(a[1]), `${fs(10)};padding:0`), i2.nome, { ...i2.hab, s: i2.hab.s }, { ...i2.cha, s: i2.cha.s }][ci];
   }, { colsLinha: r => r == 8 ? [85.1, 286.2, 334.6, 538.6] : null });
   const c3 = [85.1, 121.2, 286.2, 334.6, 388.5, 453.3, 535.1];
   const r3 = [391.6, 460.3, 483.9, 525.7, 554.0, 582.4, 610.8, 654.0, 681.5, 705.1, 743.4];
@@ -470,7 +470,7 @@ function atestado211(d, o, e) {
     if (ri == 0) return [cabTab('Data', 1), cabTab('Tipo de Treinamento conforme<br>alínea (a) da Seção II do anexo 5-A', 1), cabTab('Duração', 1), cabTab('Nome<br>do<br>Instrutor', 1), cabTab('Habilitação<br>do<br>Instrutor', 1), cabTab('Número da CHA<br>ou documento<br>comprobatório de<br>habilitação do<br>Instrutor', 1)][ci];
     if (ri == 9) return ci == 0 ? { h: 'DURAÇÃO DO TREINAMENTO PRÁTICO<br>(mínimo de 4h)', s: `${fs(10.5)};color:#1b1b1b;padding:6.5pt 0 0 .5pt;line-height:12.6pt;width:201pt;white-space:nowrap` } : ci == 2 ? { h: 'Assinatura do(s) Instrutor(es):', s: `${fs(10.5)};color:#1b1b1b;padding:.4pt 0 0 .4pt;white-space:nowrap` } : null;
     const a = PRA_211[ri - 1];
-    return [{ h: `<b>${V(dt)}</b>`, s: `${TM};${fs(10)};padding:0 1pt 0 .3pt;line-height:11.6pt;word-break:break-all` }, { h: a[0], s: `${fs(11)};color:#1b1b1b;padding:.6pt 0 0 .4pt;line-height:12.9pt;text-align:justify;overflow-wrap:anywhere` }, tNum(V(a[1]), `${fs(10)};padding:0;text-indent:2.5pt`), i2.nome, i2.hab, i2.cha][ci];
+    return [{ h: `<b>${V(dt)}</b>`, s: `${TM};${fs(9.5)};padding:0 0 0 .3pt;line-height:11.6pt;white-space:nowrap;letter-spacing:-.2pt` }, { h: a[0], s: `${fs(11)};color:#1b1b1b;padding:.6pt 0 0 .4pt;line-height:12.9pt;text-align:justify;overflow-wrap:anywhere` }, tNum(V(a[1]), `${fs(10)};padding:0;text-indent:2.5pt`), i2.nome, i2.hab, i2.cha][ci];
   }, { colsLinha: r => r == 9 ? [85.1, 286.2, 334.6, 535.1] : null });
 
   const pag1 = folha(
